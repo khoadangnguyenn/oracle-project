@@ -89,7 +89,7 @@ function isUnsafeDomain(link) {
 
 function isSafe(link) {
     // Gọi API của Google Safe Browsing để kiểm tra tính an toàn của liên kết
-    var apiKey = 'AIzaSyAsZKe9RzXlKB9yWB5pQeCmmHVWmGxKzXk'; // API_KEY
+    var apiKey = (window.ORACLE_CONFIG || {}).apiKey; // set in config.js (not committed) // API_KEY
     var url = 'https://safebrowsing.googleapis.com/v4/threatMatches:find?key=' + apiKey;
     var requestBody = {
         "client": {
